@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angles &amp; Triangles – 100 Questions + 20 Test MCQs</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --purple: #7c3aed;
+      --blue: #2563eb;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --green: #16a34a;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed, #2563eb);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(79,70,229,0.22);
+    }
+    header h1 { font-size: 2.1rem; margin-bottom: 8px; }
+    header p { font-size: 1.02rem; opacity: 0.94; }
+    .container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px;
+    }
+    .tab-btn {
+      border: 1px solid #cbd5e1; background: white; color: var(--text);
+      padding: 10px 20px; border-radius: 999px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: white; border-color: transparent; box-shadow: 0 4px 12px rgba(79,70,229,0.25);
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .sec-head {
+      padding: 12px 18px; border-radius: 12px; color: white; font-weight: bold;
+      margin-bottom: 16px; display: flex; justify-content: space-between;
+    }
+    .bg-easy { background: linear-gradient(90deg, #0d9488, #2563eb); }
+    .bg-normal { background: linear-gradient(90deg, #d97706, #7c3aed); }
+    .bg-hard { background: linear-gradient(90deg, #e11d48, #4f46e5); }
+    .bg-test { background: linear-gradient(90deg, #4f46e5, #2563eb); }
+    .q-card {
+      background: white; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .q-card.easy { border-left: 5px solid var(--teal); }
+    .q-card.normal { border-left: 5px solid var(--amber); }
+    .q-card.hard { border-left: 5px solid var(--rose); }
+    .q-card.test-card { display: block; border-left: 5px solid var(--primary); }
+    .q-info { flex: 1; min-width: 240px; }
+    .q-diag { width: 195px; flex-shrink: 0; text-align: center; }
+    .diagram { width: 100%; height: auto; border: 1px solid #f1f5f9; border-radius: 10px; background: #ffffff; }
+    .q-num {
+      display: inline-block; background: #ede9fe; color: #6d28d9;
+      font-weight: 700; font-size: 0.85rem; padding: 3px 10px; border-radius: 8px; margin-bottom: 6px;
+    }
+    .q-text { font-size: 1rem; margin-bottom: 10px; }
+    .ans-btn {
+      background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe;
+      padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .ans-btn:hover { background: var(--blue); color: white; }
+    .ans-box {
+      display: none; margin-top: 8px; padding: 8px 12px;
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; color: #166534; font-weight: 600; font-size: 0.92rem;
+    }
+    .options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px;
+    }
+    .opt-label {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; cursor: pointer; background: #f8fafc;
+    }
+    .opt-label.correct { background: #dcfce7; border-color: var(--green); color: #14532d; font-weight: 700; }
+    .opt-label.wrong { background: #fee2e2; border-color: var(--rose); color: #7f1d1d; }
+    .mcq-fb { margin-top: 6px; font-size: 0.88rem; font-weight: 600; }
+    .test-actions { text-align: center; margin: 24px 0; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      border: none; padding: 12px 26px; border-radius: 999px; font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--purple)); color: white; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    #result-panel {
+      display: none; background: white; border: 2px solid var(--primary); border-radius: 16px;
+      padding: 22px; text-align: center; box-shadow: 0 8px 20px rgba(79,70,229,0.12);
+    }
+    #result-panel h2 { color: var(--purple); margin-bottom: 6px; }
+    @media (max-width: 600px) {
+      .q-diag { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Angles &amp; Triangles Worksheet</h1>
+    <p>100 Visual Practice Questions (Easy, Normal, Hard) + 20-Question Interactive MCQ Test</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('easy', this)">Easy (Q1–35)</button>
+      <button class="tab-btn" onclick="openTab('normal', this)">Normal (Q36–70)</button>
+      <button class="tab-btn" onclick="openTab('hard', this)">Hard (Q71–100)</button>
+      <button class="tab-btn" onclick="openTab('test', this)">Final Test (20 MCQs)</button>
+    </div>
+
+    <div id="easy" class="section active">
+      <div class="sec-head bg-easy"><span>Easy Level (Q1–35)</span><span>Angle Types, Complements, Supplements &amp; Triangles</span></div>
+      
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q1</span>
+            <p class="q-text">Identify the type of angle shown (30°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-1')">Show Answer</button>
+            <div class="ans-box" id="a-1">✅ Acute Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="105.0" y2="62.5" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 62.5 87.0" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="78.6" y="93.6" fill="#4f46e5" font-size="13" font-weight="bold">30°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q2</span>
+            <p class="q-text">Identify the type of angle shown (45°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-2')">Show Answer</button>
+            <div class="ans-box" id="a-2">✅ Acute Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="93.0" y2="47.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 58.4 81.6" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="77.0" y="88.7" fill="#4f46e5" font-size="13" font-weight="bold">45°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q3</span>
+            <p class="q-text">Identify the type of angle shown (60°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-3')">Show Answer</button>
+            <div class="ans-box" id="a-3">✅ Acute Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="77.5" y2="35.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 53.0 77.5" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="74.6" y="84.0" fill="#4f46e5" font-size="13" font-weight="bold">60°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q4</span>
+            <p class="q-text">Identify the type of angle shown (75°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-4')">Show Answer</button>
+            <div class="ans-box" id="a-4">✅ Acute Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="59.4" y2="27.6" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 46.7 74.9" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="71.7" y="79.6" fill="#4f46e5" font-size="13" font-weight="bold">75°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q5</span>
+            <p class="q-text">Identify the type of angle shown (90°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-5')">Show Answer</button>
+            <div class="ans-box" id="a-5">✅ Right Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="40.0" y2="25.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 56 100 L 56 84 L 40 84" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="68.0" y="78.0" fill="#4f46e5" font-size="13" font-weight="bold">90°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q6</span>
+            <p class="q-text">Identify the type of angle shown (110°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-6')">Show Answer</button>
+            <div class="ans-box" id="a-6">✅ Obtuse Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="14.3" y2="29.5" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 31.1 75.6" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="62.9" y="71.2" fill="#4f46e5" font-size="13" font-weight="bold">110°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q7</span>
+            <p class="q-text">Identify the type of angle shown (120°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-7')">Show Answer</button>
+            <div class="ans-box" id="a-7">✅ Obtuse Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="2.5" y2="35.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 27.0 77.5" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="60.0" y="69.4" fill="#4f46e5" font-size="13" font-weight="bold">120°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q8</span>
+            <p class="q-text">Identify the type of angle shown (135°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-8')">Show Answer</button>
+            <div class="ans-box" id="a-8">✅ Obtuse Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="-13.0" y2="47.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 21.6 81.6" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="55.3" y="67.0" fill="#4f46e5" font-size="13" font-weight="bold">135°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q9</span>
+            <p class="q-text">Identify the type of angle shown (150°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-9')">Show Answer</button>
+            <div class="ans-box" id="a-9">✅ Obtuse Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="-25.0" y2="62.5" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 17.5 87.0" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="50.4" y="65.4" fill="#4f46e5" font-size="13" font-weight="bold">150°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q10</span>
+            <p class="q-text">Identify the type of angle shown (180°).</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-10')">Show Answer</button>
+            <div class="ans-box" id="a-10">✅ Straight Angle</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="-35.0" y2="100.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 14.0 100.0" fill="none" stroke="#4f46e5" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#4f46e5"/>
+      <text x="40.0" y="64.0" fill="#4f46e5" font-size="13" font-weight="bold">180°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q11</span>
+            <p class="q-text">Find the complementary angle of 20°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-11')">Show Answer</button>
+            <div class="ans-box" id="a-11">✅ 90° − 20° = 70°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="110.5" y2="74.3" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 64.4 91.1" fill="none" stroke="#0d9488" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#0d9488"/>
+      <text x="79.4" y="97.1" fill="#0d9488" font-size="13" font-weight="bold">20°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q12</span>
+            <p class="q-text">Find the complementary angle of 35°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-12')">Show Answer</button>
+            <div class="ans-box" id="a-12">✅ 90° − 35° = 55°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="101.4" y2="57.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 61.3 85.1" fill="none" stroke="#0d9488" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#0d9488"/>
+      <text x="78.1" y="92.0" fill="#0d9488" font-size="13" font-weight="bold">35°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q13</span>
+            <p class="q-text">Find the complementary angle of 45°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-13')">Show Answer</button>
+            <div class="ans-box" id="a-13">✅ 90° − 45° = 45°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="93.0" y2="47.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 58.4 81.6" fill="none" stroke="#0d9488" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#0d9488"/>
+      <text x="77.0" y="88.7" fill="#0d9488" font-size="13" font-weight="bold">45°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q14</span>
+            <p class="q-text">Find the complementary angle of 55°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-14')">Show Answer</button>
+            <div class="ans-box" id="a-14">✅ 90° − 55° = 35°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="83.0" y2="38.6" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 54.9 78.7" fill="none" stroke="#0d9488" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#0d9488"/>
+      <text x="75.5" y="85.5" fill="#0d9488" font-size="13" font-weight="bold">55°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q15</span>
+            <p class="q-text">Find the complementary angle of 60°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-15')">Show Answer</button>
+            <div class="ans-box" id="a-15">✅ 90° − 60° = 30°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="77.5" y2="35.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 53.0 77.5" fill="none" stroke="#0d9488" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#0d9488"/>
+      <text x="74.6" y="84.0" fill="#0d9488" font-size="13" font-weight="bold">60°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q16</span>
+            <p class="q-text">Find the complementary angle of 72°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-16')">Show Answer</button>
+            <div class="ans-box" id="a-16">✅ 90° − 72° = 18°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="63.2" y2="28.7" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 48.0 75.3" fill="none" stroke="#0d9488" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#0d9488"/>
+      <text x="72.4" y="80.5" fill="#0d9488" font-size="13" font-weight="bold">72°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q17</span>
+            <p class="q-text">Find the complementary angle of 15°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-17')">Show Answer</button>
+            <div class="ans-box" id="a-17">✅ 90° − 15° = 75°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="112.4" y2="80.6" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 65.1 93.3" fill="none" stroke="#0d9488" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#0d9488"/>
+      <text x="79.7" y="98.8" fill="#0d9488" font-size="13" font-weight="bold">15°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q18</span>
+            <p class="q-text">Find the complementary angle of 40°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-18')">Show Answer</button>
+            <div class="ans-box" id="a-18">✅ 90° − 40° = 50°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="97.5" y2="51.8" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 59.9 83.3" fill="none" stroke="#0d9488" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#0d9488"/>
+      <text x="77.6" y="90.3" fill="#0d9488" font-size="13" font-weight="bold">40°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q19</span>
+            <p class="q-text">Find the supplementary angle of 60°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-19')">Show Answer</button>
+            <div class="ans-box" id="a-19">✅ 180° − 60° = 120°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="77.5" y2="35.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 53.0 77.5" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#7c3aed"/>
+      <text x="74.6" y="84.0" fill="#7c3aed" font-size="13" font-weight="bold">60°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q20</span>
+            <p class="q-text">Find the supplementary angle of 80°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-20')">Show Answer</button>
+            <div class="ans-box" id="a-20">✅ 180° − 80° = 100°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="53.0" y2="26.1" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 44.5 74.4" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#7c3aed"/>
+      <text x="70.6" y="78.3" fill="#7c3aed" font-size="13" font-weight="bold">80°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q21</span>
+            <p class="q-text">Find the supplementary angle of 110°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-21')">Show Answer</button>
+            <div class="ans-box" id="a-21">✅ 180° − 110° = 70°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="14.3" y2="29.5" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 31.1 75.6" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#7c3aed"/>
+      <text x="62.9" y="71.2" fill="#7c3aed" font-size="13" font-weight="bold">110°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q22</span>
+            <p class="q-text">Find the supplementary angle of 125°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-22')">Show Answer</button>
+            <div class="ans-box" id="a-22">✅ 180° − 125° = 55°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="-3.0" y2="38.6" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 25.1 78.7" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#7c3aed"/>
+      <text x="58.5" y="68.5" fill="#7c3aed" font-size="13" font-weight="bold">125°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q23</span>
+            <p class="q-text">Find the supplementary angle of 140°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-23')">Show Answer</button>
+            <div class="ans-box" id="a-23">✅ 180° − 140° = 40°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="-17.5" y2="51.8" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 20.1 83.3" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#7c3aed"/>
+      <text x="53.7" y="66.4" fill="#7c3aed" font-size="13" font-weight="bold">140°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q24</span>
+            <p class="q-text">Find the supplementary angle of 45°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-24')">Show Answer</button>
+            <div class="ans-box" id="a-24">✅ 180° − 45° = 135°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="93.0" y2="47.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 58.4 81.6" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#7c3aed"/>
+      <text x="77.0" y="88.7" fill="#7c3aed" font-size="13" font-weight="bold">45°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q25</span>
+            <p class="q-text">Find the supplementary angle of 95°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-25')">Show Answer</button>
+            <div class="ans-box" id="a-25">✅ 180° − 95° = 85°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="33.5" y2="25.3" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 37.7 74.1" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#7c3aed"/>
+      <text x="67.0" y="74.5" fill="#7c3aed" font-size="13" font-weight="bold">95°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q26</span>
+            <p class="q-text">Find the supplementary angle of 130°.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-26')">Show Answer</button>
+            <div class="ans-box" id="a-26">✅ 180° − 130° = 50°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="-8.2" y2="42.5" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 23.3 80.1" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#7c3aed"/>
+      <text x="56.9" y="67.7" fill="#7c3aed" font-size="13" font-weight="bold">130°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q27</span>
+            <p class="q-text">In △ABC, ∠A = 60° and ∠B = 60°. Find ∠C.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-27')">Show Answer</button>
+            <div class="ans-box" id="a-27">✅ 180° − (60° + 60°) = 60°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">60°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">60°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q28</span>
+            <p class="q-text">In △ABC, ∠A = 50° and ∠B = 60°. Find ∠C.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-28')">Show Answer</button>
+            <div class="ans-box" id="a-28">✅ 180° − (50° + 60°) = 70°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">50°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">60°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q29</span>
+            <p class="q-text">In △ABC, ∠A = 90° and ∠B = 40°. Find ∠C.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-29')">Show Answer</button>
+            <div class="ans-box" id="a-29">✅ 180° − (90° + 40°) = 50°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">90°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">40°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q30</span>
+            <p class="q-text">In △ABC, ∠A = 70° and ∠B = 50°. Find ∠C.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-30')">Show Answer</button>
+            <div class="ans-box" id="a-30">✅ 180° − (70° + 50°) = 60°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">70°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">50°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q31</span>
+            <p class="q-text">In △ABC, ∠A = 45° and ∠B = 45°. Find ∠C.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-31')">Show Answer</button>
+            <div class="ans-box" id="a-31">✅ 180° − (45° + 45°) = 90°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">45°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">45°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q32</span>
+            <p class="q-text">In △ABC, ∠A = 80° and ∠B = 30°. Find ∠C.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-32')">Show Answer</button>
+            <div class="ans-box" id="a-32">✅ 180° − (80° + 30°) = 70°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">80°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">30°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q33</span>
+            <p class="q-text">In △ABC, ∠A = 100° and ∠B = 40°. Find ∠C.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-33')">Show Answer</button>
+            <div class="ans-box" id="a-33">✅ 180° − (100° + 40°) = 40°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">100°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">40°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q34</span>
+            <p class="q-text">In △ABC, ∠A = 55° and ∠B = 65°. Find ∠C.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-34')">Show Answer</button>
+            <div class="ans-box" id="a-34">✅ 180° − (55° + 65°) = 60°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">55°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">65°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card easy">
+          <div class="q-info">
+            <span class="q-num">Q35</span>
+            <p class="q-text">In △ABC, ∠A = 75° and ∠B = 45°. Find ∠C.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-35')">Show Answer</button>
+            <div class="ans-box" id="a-35">✅ 180° − (75° + 45°) = 60°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">75°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">45°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+    </div>
+
+    <div id="normal" class="section">
+      <div class="sec-head bg-normal"><span>Normal Level (Q36–70)</span><span>Linear Pairs, Ratios, Exterior &amp; Isosceles Angles</span></div>
+      
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q36</span>
+            <p class="q-text">Two angles form a linear pair. If one angle is 55°, find the other angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-36')">Show Answer</button>
+            <div class="ans-box" id="a-36">✅ 180° − 55° = 125°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="83.0" y2="38.6" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 54.9 78.7" fill="none" stroke="#d97706" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#d97706"/>
+      <text x="75.5" y="85.5" fill="#d97706" font-size="13" font-weight="bold">55°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q37</span>
+            <p class="q-text">Two angles form a linear pair. If one angle is 72°, find the other angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-37')">Show Answer</button>
+            <div class="ans-box" id="a-37">✅ 180° − 72° = 108°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="63.2" y2="28.7" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 48.0 75.3" fill="none" stroke="#d97706" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#d97706"/>
+      <text x="72.4" y="80.5" fill="#d97706" font-size="13" font-weight="bold">72°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q38</span>
+            <p class="q-text">Two angles form a linear pair. If one angle is 115°, find the other angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-38')">Show Answer</button>
+            <div class="ans-box" id="a-38">✅ 180° − 115° = 65°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="8.3" y2="32.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 29.0 76.4" fill="none" stroke="#d97706" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#d97706"/>
+      <text x="61.5" y="70.3" fill="#d97706" font-size="13" font-weight="bold">115°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q39</span>
+            <p class="q-text">Two angles form a linear pair. If one angle is 132°, find the other angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-39')">Show Answer</button>
+            <div class="ans-box" id="a-39">✅ 180° − 132° = 48°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="-10.2" y2="44.3" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 22.6 80.7" fill="none" stroke="#d97706" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#d97706"/>
+      <text x="56.3" y="67.5" fill="#d97706" font-size="13" font-weight="bold">132°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q40</span>
+            <p class="q-text">Two angles form a linear pair. If one angle is 68°, find the other angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-40')">Show Answer</button>
+            <div class="ans-box" id="a-40">✅ 180° − 68° = 112°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="68.1" y2="30.5" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 49.7 75.9" fill="none" stroke="#d97706" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#d97706"/>
+      <text x="73.2" y="81.6" fill="#d97706" font-size="13" font-weight="bold">68°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q41</span>
+            <p class="q-text">Two angles form a linear pair. If one angle is 84°, find the other angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-41')">Show Answer</button>
+            <div class="ans-box" id="a-41">✅ 180° − 84° = 96°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="47.8" y2="25.4" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 42.7 74.1" fill="none" stroke="#d97706" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#d97706"/>
+      <text x="69.7" y="77.2" fill="#d97706" font-size="13" font-weight="bold">84°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q42</span>
+            <p class="q-text">Two angles form a linear pair. If one angle is 145°, find the other angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-42')">Show Answer</button>
+            <div class="ans-box" id="a-42">✅ 180° − 145° = 35°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="-21.4" y2="57.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 18.7 85.1" fill="none" stroke="#d97706" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#d97706"/>
+      <text x="52.0" y="65.9" fill="#d97706" font-size="13" font-weight="bold">145°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q43</span>
+            <p class="q-text">Two angles form a linear pair. If one angle is 98°, find the other angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-43')">Show Answer</button>
+            <div class="ans-box" id="a-43">✅ 180° − 98° = 82°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="29.6" y2="25.7" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 36.4 74.3" fill="none" stroke="#d97706" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#d97706"/>
+      <text x="66.2" y="73.8" fill="#d97706" font-size="13" font-weight="bold">98°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q44</span>
+            <p class="q-text">The angles of a triangle are in the ratio 1 : 2 : 3. Find all three angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-44')">Show Answer</button>
+            <div class="ans-box" id="a-44">✅ 30°, 60°, 90°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">1x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">2x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">3x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q45</span>
+            <p class="q-text">The angles of a triangle are in the ratio 2 : 3 : 4. Find all three angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-45')">Show Answer</button>
+            <div class="ans-box" id="a-45">✅ 40°, 60°, 80°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">2x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">3x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">4x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q46</span>
+            <p class="q-text">The angles of a triangle are in the ratio 1 : 1 : 2. Find all three angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-46')">Show Answer</button>
+            <div class="ans-box" id="a-46">✅ 45°, 45°, 90°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">1x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">1x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">2x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q47</span>
+            <p class="q-text">The angles of a triangle are in the ratio 3 : 4 : 5. Find all three angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-47')">Show Answer</button>
+            <div class="ans-box" id="a-47">✅ 45°, 60°, 75°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">3x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">4x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">5x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q48</span>
+            <p class="q-text">The angles of a triangle are in the ratio 1 : 2 : 2. Find all three angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-48')">Show Answer</button>
+            <div class="ans-box" id="a-48">✅ 36°, 72°, 72°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">1x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">2x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">2x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q49</span>
+            <p class="q-text">The angles of a triangle are in the ratio 2 : 3 : 5. Find all three angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-49')">Show Answer</button>
+            <div class="ans-box" id="a-49">✅ 36°, 54°, 90°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">2x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">3x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">5x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q50</span>
+            <p class="q-text">The angles of a triangle are in the ratio 1 : 3 : 5. Find all three angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-50')">Show Answer</button>
+            <div class="ans-box" id="a-50">✅ 20°, 60°, 100°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">1x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">3x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="bold">5x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q51</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 40° and 60°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-51')">Show Answer</button>
+            <div class="ans-box" id="a-51">✅ 40° + 60° = 100°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">40°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">60°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q52</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 55° and 45°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-52')">Show Answer</button>
+            <div class="ans-box" id="a-52">✅ 55° + 45° = 100°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">55°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">45°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q53</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 70° and 35°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-53')">Show Answer</button>
+            <div class="ans-box" id="a-53">✅ 70° + 35° = 105°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">70°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">35°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q54</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 65° and 50°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-54')">Show Answer</button>
+            <div class="ans-box" id="a-54">✅ 65° + 50° = 115°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">65°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">50°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q55</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 48° and 62°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-55')">Show Answer</button>
+            <div class="ans-box" id="a-55">✅ 48° + 62° = 110°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">48°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">62°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q56</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 30° and 85°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-56')">Show Answer</button>
+            <div class="ans-box" id="a-56">✅ 30° + 85° = 115°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">30°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">85°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q57</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 52° and 73°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-57')">Show Answer</button>
+            <div class="ans-box" id="a-57">✅ 52° + 73° = 125°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">52°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">73°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q58</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 60° and 45°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-58')">Show Answer</button>
+            <div class="ans-box" id="a-58">✅ 60° + 45° = 105°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">60°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">45°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q59</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 42° and 58°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-59')">Show Answer</button>
+            <div class="ans-box" id="a-59">✅ 42° + 58° = 100°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">42°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">58°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q60</span>
+            <p class="q-text">In △ABC, the interior opposite angles are 75° and 40°. Find the exterior angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-60')">Show Answer</button>
+            <div class="ans-box" id="a-60">✅ 75° + 40° = 115°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">75°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">40°</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q61</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 40°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-61')">Show Answer</button>
+            <div class="ans-box" id="a-61">✅ (180° − 40°) / 2 = 70°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">40°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q62</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 50°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-62')">Show Answer</button>
+            <div class="ans-box" id="a-62">✅ (180° − 50°) / 2 = 65°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">50°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q63</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 70°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-63')">Show Answer</button>
+            <div class="ans-box" id="a-63">✅ (180° − 70°) / 2 = 55°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">70°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q64</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 80°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-64')">Show Answer</button>
+            <div class="ans-box" id="a-64">✅ (180° − 80°) / 2 = 50°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">80°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q65</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 100°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-65')">Show Answer</button>
+            <div class="ans-box" id="a-65">✅ (180° − 100°) / 2 = 40°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">100°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q66</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 110°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-66')">Show Answer</button>
+            <div class="ans-box" id="a-66">✅ (180° − 110°) / 2 = 35°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">110°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q67</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 60°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-67')">Show Answer</button>
+            <div class="ans-box" id="a-67">✅ (180° − 60°) / 2 = 60°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">60°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q68</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 30°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-68')">Show Answer</button>
+            <div class="ans-box" id="a-68">✅ (180° − 30°) / 2 = 75°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">30°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q69</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 90°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-69')">Show Answer</button>
+            <div class="ans-box" id="a-69">✅ (180° − 90°) / 2 = 45°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">90°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card normal">
+          <div class="q-info">
+            <span class="q-num">Q70</span>
+            <p class="q-text">In an isosceles triangle △ABC (AB = AC), vertex angle ∠A = 120°. Find each base angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-70')">Show Answer</button>
+            <div class="ans-box" id="a-70">✅ (180° − 120°) / 2 = 30°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">120°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+    </div>
+
+    <div id="hard" class="section">
+      <div class="sec-head bg-hard"><span>Hard Level (Q71–100)</span><span>Algebra in Triangles &amp; Mixed Geometry</span></div>
+      
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q71</span>
+            <p class="q-text">In △ABC, ∠A = x, ∠B = 2x, and ∠C = 3x. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-71')">Show Answer</button>
+            <div class="ans-box" id="a-71">✅ 6x = 180° ⇒ x = 30° (Angles: 30°, 60°, 90°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">2x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">3x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q72</span>
+            <p class="q-text">In △ABC, ∠A = x, ∠B = x+10°, and ∠C = x+20°. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-72')">Show Answer</button>
+            <div class="ans-box" id="a-72">✅ 3x + 30° = 180° ⇒ x = 50° (Angles: 50°, 60°, 70°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+10°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+20°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q73</span>
+            <p class="q-text">In △ABC, ∠A = 2x, ∠B = 3x, and ∠C = 4x. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-73')">Show Answer</button>
+            <div class="ans-box" id="a-73">✅ 9x = 180° ⇒ x = 20° (Angles: 40°, 60°, 80°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">2x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">3x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">4x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q74</span>
+            <p class="q-text">In △ABC, ∠A = x+15°, ∠B = x+25°, and ∠C = x+50°. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-74')">Show Answer</button>
+            <div class="ans-box" id="a-74">✅ 3x + 90° = 180° ⇒ x = 30° (Angles: 45°, 55°, 80°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+15°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+25°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+50°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q75</span>
+            <p class="q-text">In △ABC, ∠A = 2x−10°, ∠B = x+20°, and ∠C = x+10°. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-75')">Show Answer</button>
+            <div class="ans-box" id="a-75">✅ 4x + 20° = 180° ⇒ x = 40° (Angles: 70°, 60°, 50°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">2x−10°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+20°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+10°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q76</span>
+            <p class="q-text">In △ABC, ∠A = 3x, ∠B = 2x, and ∠C = x+30°. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-76')">Show Answer</button>
+            <div class="ans-box" id="a-76">✅ 6x + 30° = 180° ⇒ x = 25° (Angles: 75°, 50°, 55°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">3x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">2x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+30°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q77</span>
+            <p class="q-text">In △ABC, ∠A = x, ∠B = 2x−15°, and ∠C = 3x+15°. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-77')">Show Answer</button>
+            <div class="ans-box" id="a-77">✅ 6x = 180° ⇒ x = 30° (Angles: 30°, 45°, 105°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">2x−15°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">3x+15°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q78</span>
+            <p class="q-text">In △ABC, ∠A = x+5°, ∠B = 2x+10°, and ∠C = 3x+15°. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-78')">Show Answer</button>
+            <div class="ans-box" id="a-78">✅ 6x + 30° = 180° ⇒ x = 25° (Angles: 30°, 60°, 90°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+5°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">2x+10°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">3x+15°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q79</span>
+            <p class="q-text">In △ABC, ∠A = 4x, ∠B = 3x, and ∠C = 2x. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-79')">Show Answer</button>
+            <div class="ans-box" id="a-79">✅ 9x = 180° ⇒ x = 20° (Angles: 80°, 60°, 40°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">4x</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">3x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">2x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q80</span>
+            <p class="q-text">In △ABC, ∠A = x−10°, ∠B = x+10°, and ∠C = 2x. Find x and the angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-80')">Show Answer</button>
+            <div class="ans-box" id="a-80">✅ 4x = 180° ⇒ x = 45° (Angles: 35°, 55°, 90°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x−10°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+10°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">2x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q81</span>
+            <p class="q-text">An exterior angle of a triangle is 110° and one interior opposite angle is 45°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-81')">Show Answer</button>
+            <div class="ans-box" id="a-81">✅ 110° − 45° = 65°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">45°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">110°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q82</span>
+            <p class="q-text">An exterior angle of a triangle is 125° and one interior opposite angle is 55°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-82')">Show Answer</button>
+            <div class="ans-box" id="a-82">✅ 125° − 55° = 70°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">55°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">125°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q83</span>
+            <p class="q-text">An exterior angle of a triangle is 130° and one interior opposite angle is 60°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-83')">Show Answer</button>
+            <div class="ans-box" id="a-83">✅ 130° − 60° = 70°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">60°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">130°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q84</span>
+            <p class="q-text">An exterior angle of a triangle is 140° and one interior opposite angle is 65°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-84')">Show Answer</button>
+            <div class="ans-box" id="a-84">✅ 140° − 65° = 75°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">65°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">140°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q85</span>
+            <p class="q-text">An exterior angle of a triangle is 105° and one interior opposite angle is 40°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-85')">Show Answer</button>
+            <div class="ans-box" id="a-85">✅ 105° − 40° = 65°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">40°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">105°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q86</span>
+            <p class="q-text">An exterior angle of a triangle is 118° and one interior opposite angle is 52°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-86')">Show Answer</button>
+            <div class="ans-box" id="a-86">✅ 118° − 52° = 66°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">52°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">118°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q87</span>
+            <p class="q-text">An exterior angle of a triangle is 135° and one interior opposite angle is 70°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-87')">Show Answer</button>
+            <div class="ans-box" id="a-87">✅ 135° − 70° = 65°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">70°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">135°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q88</span>
+            <p class="q-text">An exterior angle of a triangle is 150° and one interior opposite angle is 80°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-88')">Show Answer</button>
+            <div class="ans-box" id="a-88">✅ 150° − 80° = 70°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">80°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">150°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q89</span>
+            <p class="q-text">An exterior angle of a triangle is 115° and one interior opposite angle is 35°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-89')">Show Answer</button>
+            <div class="ans-box" id="a-89">✅ 115° − 35° = 80°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">35°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">115°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q90</span>
+            <p class="q-text">An exterior angle of a triangle is 128° and one interior opposite angle is 48°. Find the other interior opposite angle x.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-90')">Show Answer</button>
+            <div class="ans-box" id="a-90">✅ 128° − 48° = 80°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">48°</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">128°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q91</span>
+            <p class="q-text">In a right-angled triangle, the two acute angles are x and (x + 20°). Find both angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-91')">Show Answer</button>
+            <div class="ans-box" id="a-91">✅ 2x + 20° = 90° ⇒ x = 35° (Angles: 35°, 55°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">90°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">x+20°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q92</span>
+            <p class="q-text">Two angles are complementary and differ by 24°. Find both angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-92')">Show Answer</button>
+            <div class="ans-box" id="a-92">✅ x + (x+24°) = 90° ⇒ 33° and 57°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="80.8" y2="37.1" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 54.2 78.2" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#e11d48"/>
+      <text x="75.2" y="84.9" fill="#e11d48" font-size="13" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q93</span>
+            <p class="q-text">Two angles are supplementary and one is twice the other. Find both angles.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-93')">Show Answer</button>
+            <div class="ans-box" id="a-93">✅ 3x = 180° ⇒ 60° and 120°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="2.5" y2="35.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 27.0 77.5" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#e11d48"/>
+      <text x="60.0" y="69.4" fill="#e11d48" font-size="13" font-weight="bold">2x</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q94</span>
+            <p class="q-text">An angle is equal to its own complement. What is the angle?</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-94')">Show Answer</button>
+            <div class="ans-box" id="a-94">✅ x = 90° − x ⇒ x = 45°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="93.0" y2="47.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 58.4 81.6" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#e11d48"/>
+      <text x="77.0" y="88.7" fill="#e11d48" font-size="13" font-weight="bold">45°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q95</span>
+            <p class="q-text">An angle is equal to its own supplement. What is the angle?</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-95')">Show Answer</button>
+            <div class="ans-box" id="a-95">✅ x = 180° − x ⇒ x = 90°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="40.0" y2="25.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 56 100 L 56 84 L 40 84" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#e11d48"/>
+      <text x="68.0" y="78.0" fill="#e11d48" font-size="13" font-weight="bold">90°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q96</span>
+            <p class="q-text">In △ABC, exterior angle is 120° and the two interior opposite angles are equal. Find each.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-96')">Show Answer</button>
+            <div class="ans-box" id="a-96">✅ 2x = 120° ⇒ x = 60°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">120°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q97</span>
+            <p class="q-text">In △ABC, exterior angle is 140° and interior opposite angles are in ratio 3:4. Find both.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-97')">Show Answer</button>
+            <div class="ans-box" id="a-97">✅ 7x = 140° ⇒ x = 20° (60°, 80°)</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 215 125" class="diagram">
+      <polygon points="80,18 25,105 135,105" fill="#fff1f2" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="135" y1="105" x2="195" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M 157 105 A 22 22 0 0 0 123 87" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="80" y="44" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">3x</text>
+      <text x="48" y="98" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">4x</text>
+      <text x="163" y="95" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">140°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q98</span>
+            <p class="q-text">Can a triangle have angles 60°, 70°, and 60°? Justify.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-98')">Show Answer</button>
+            <div class="ans-box" id="a-98">✅ No, sum = 190° ≠ 180°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">60°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">70°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">60°</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q99</span>
+            <p class="q-text">Can a triangle have two right angles?</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-99')">Show Answer</button>
+            <div class="ans-box" id="a-99">✅ No, 90° + 90° = 180°, leaving 0° for the 3rd angle.</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 190 125" class="diagram">
+      <polygon points="95,18 30,108 160,108" fill="#eff6ff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="95" y="13" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">A</text>
+      <text x="20" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">B</text>
+      <text x="170" y="114" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">C</text>
+      <text x="95" y="42" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">90°</text>
+      <text x="53" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">90°</text>
+      <text x="137" y="100" text-anchor="middle" fill="#e11d48" font-size="12" font-weight="bold">?</text>
+    </svg></div>
+        </div>
+
+        <div class="q-card hard">
+          <div class="q-info">
+            <span class="q-num">Q100</span>
+            <p class="q-text">If an angle is 30° more than its complement, find the angle.</p>
+            <button type="button" class="ans-btn" onclick="toggleAns('a-100')">Show Answer</button>
+            <div class="ans-box" id="a-100">✅ x = (90° − x) + 30° ⇒ 2x = 120° ⇒ x = 60°</div>
+          </div>
+          <div class="q-diag"><svg viewBox="0 0 180 130" class="diagram">
+      <line x1="40" y1="100" x2="130" y2="100" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="100" x2="77.5" y2="35.0" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 66 100 A 26 26 0 0 0 53.0 77.5" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <circle cx="40" cy="100" r="3.5" fill="#e11d48"/>
+      <text x="74.6" y="84.0" fill="#e11d48" font-size="13" font-weight="bold">x</text>
+    </svg></div>
+        </div>
+    </div>
+
+    <div id="test" class="section">
+      <div class="sec-head bg-test"><span>Final Test (20 MCQs)</span><span>20 Marks Total</span></div>
+      <form id="test-form">
+    <div class="q-card test-card">
+      <div class="q-num">T1</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">An angle measuring 65° is a/an:</div>
+      <div class="options"><label class="opt-label" id="lbl-0-0"><input type="radio" name="tq_0" value="0"> <strong>A.</strong> Acute angle</label><label class="opt-label" id="lbl-0-1"><input type="radio" name="tq_0" value="1"> <strong>B.</strong> Right angle</label><label class="opt-label" id="lbl-0-2"><input type="radio" name="tq_0" value="2"> <strong>C.</strong> Obtuse angle</label><label class="opt-label" id="lbl-0-3"><input type="radio" name="tq_0" value="3"> <strong>D.</strong> Straight angle</label></div>
+      <div class="mcq-fb" id="fb-0"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T2</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">What is the complementary angle of 38°?</div>
+      <div class="options"><label class="opt-label" id="lbl-1-0"><input type="radio" name="tq_1" value="0"> <strong>A.</strong> 42°</label><label class="opt-label" id="lbl-1-1"><input type="radio" name="tq_1" value="1"> <strong>B.</strong> 52°</label><label class="opt-label" id="lbl-1-2"><input type="radio" name="tq_1" value="2"> <strong>C.</strong> 62°</label><label class="opt-label" id="lbl-1-3"><input type="radio" name="tq_1" value="3"> <strong>D.</strong> 142°</label></div>
+      <div class="mcq-fb" id="fb-1"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T3</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">What is the supplementary angle of 115°?</div>
+      <div class="options"><label class="opt-label" id="lbl-2-0"><input type="radio" name="tq_2" value="0"> <strong>A.</strong> 55°</label><label class="opt-label" id="lbl-2-1"><input type="radio" name="tq_2" value="1"> <strong>B.</strong> 65°</label><label class="opt-label" id="lbl-2-2"><input type="radio" name="tq_2" value="2"> <strong>C.</strong> 75°</label><label class="opt-label" id="lbl-2-3"><input type="radio" name="tq_2" value="3"> <strong>D.</strong> 85°</label></div>
+      <div class="mcq-fb" id="fb-2"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T4</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">The sum of all interior angles of a triangle is:</div>
+      <div class="options"><label class="opt-label" id="lbl-3-0"><input type="radio" name="tq_3" value="0"> <strong>A.</strong> 90°</label><label class="opt-label" id="lbl-3-1"><input type="radio" name="tq_3" value="1"> <strong>B.</strong> 120°</label><label class="opt-label" id="lbl-3-2"><input type="radio" name="tq_3" value="2"> <strong>C.</strong> 180°</label><label class="opt-label" id="lbl-3-3"><input type="radio" name="tq_3" value="3"> <strong>D.</strong> 360°</label></div>
+      <div class="mcq-fb" id="fb-3"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T5</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">In △ABC, if ∠A = 50° and ∠B = 70°, then ∠C is:</div>
+      <div class="options"><label class="opt-label" id="lbl-4-0"><input type="radio" name="tq_4" value="0"> <strong>A.</strong> 50°</label><label class="opt-label" id="lbl-4-1"><input type="radio" name="tq_4" value="1"> <strong>B.</strong> 60°</label><label class="opt-label" id="lbl-4-2"><input type="radio" name="tq_4" value="2"> <strong>C.</strong> 70°</label><label class="opt-label" id="lbl-4-3"><input type="radio" name="tq_4" value="3"> <strong>D.</strong> 80°</label></div>
+      <div class="mcq-fb" id="fb-4"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T6</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">An angle of 180° is called a:</div>
+      <div class="options"><label class="opt-label" id="lbl-5-0"><input type="radio" name="tq_5" value="0"> <strong>A.</strong> Reflex angle</label><label class="opt-label" id="lbl-5-1"><input type="radio" name="tq_5" value="1"> <strong>B.</strong> Obtuse angle</label><label class="opt-label" id="lbl-5-2"><input type="radio" name="tq_5" value="2"> <strong>C.</strong> Right angle</label><label class="opt-label" id="lbl-5-3"><input type="radio" name="tq_5" value="3"> <strong>D.</strong> Straight angle</label></div>
+      <div class="mcq-fb" id="fb-5"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T7</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">Two angles forming a linear pair add up to:</div>
+      <div class="options"><label class="opt-label" id="lbl-6-0"><input type="radio" name="tq_6" value="0"> <strong>A.</strong> 90°</label><label class="opt-label" id="lbl-6-1"><input type="radio" name="tq_6" value="1"> <strong>B.</strong> 180°</label><label class="opt-label" id="lbl-6-2"><input type="radio" name="tq_6" value="2"> <strong>C.</strong> 270°</label><label class="opt-label" id="lbl-6-3"><input type="radio" name="tq_6" value="3"> <strong>D.</strong> 360°</label></div>
+      <div class="mcq-fb" id="fb-6"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T8</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">If the angles of a triangle are in the ratio 1:2:3, the largest angle is:</div>
+      <div class="options"><label class="opt-label" id="lbl-7-0"><input type="radio" name="tq_7" value="0"> <strong>A.</strong> 60°</label><label class="opt-label" id="lbl-7-1"><input type="radio" name="tq_7" value="1"> <strong>B.</strong> 90°</label><label class="opt-label" id="lbl-7-2"><input type="radio" name="tq_7" value="2"> <strong>C.</strong> 120°</label><label class="opt-label" id="lbl-7-3"><input type="radio" name="tq_7" value="3"> <strong>D.</strong> 100°</label></div>
+      <div class="mcq-fb" id="fb-7"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T9</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">An exterior angle of a triangle equals the sum of its:</div>
+      <div class="options"><label class="opt-label" id="lbl-8-0"><input type="radio" name="tq_8" value="0"> <strong>A.</strong> Three interior angles</label><label class="opt-label" id="lbl-8-1"><input type="radio" name="tq_8" value="1"> <strong>B.</strong> Two interior opposite angles</label><label class="opt-label" id="lbl-8-2"><input type="radio" name="tq_8" value="2"> <strong>C.</strong> Two adjacent angles</label><label class="opt-label" id="lbl-8-3"><input type="radio" name="tq_8" value="3"> <strong>D.</strong> None</label></div>
+      <div class="mcq-fb" id="fb-8"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T10</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">In △ABC, interior opposite angles are 45° and 65°. The exterior angle is:</div>
+      <div class="options"><label class="opt-label" id="lbl-9-0"><input type="radio" name="tq_9" value="0"> <strong>A.</strong> 100°</label><label class="opt-label" id="lbl-9-1"><input type="radio" name="tq_9" value="1"> <strong>B.</strong> 110°</label><label class="opt-label" id="lbl-9-2"><input type="radio" name="tq_9" value="2"> <strong>C.</strong> 120°</label><label class="opt-label" id="lbl-9-3"><input type="radio" name="tq_9" value="3"> <strong>D.</strong> 130°</label></div>
+      <div class="mcq-fb" id="fb-9"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T11</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">If an angle equals its own complement, it measures:</div>
+      <div class="options"><label class="opt-label" id="lbl-10-0"><input type="radio" name="tq_10" value="0"> <strong>A.</strong> 30°</label><label class="opt-label" id="lbl-10-1"><input type="radio" name="tq_10" value="1"> <strong>B.</strong> 45°</label><label class="opt-label" id="lbl-10-2"><input type="radio" name="tq_10" value="2"> <strong>C.</strong> 60°</label><label class="opt-label" id="lbl-10-3"><input type="radio" name="tq_10" value="3"> <strong>D.</strong> 90°</label></div>
+      <div class="mcq-fb" id="fb-10"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T12</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">In an isosceles triangle, the vertex angle is 80°. Each base angle is:</div>
+      <div class="options"><label class="opt-label" id="lbl-11-0"><input type="radio" name="tq_11" value="0"> <strong>A.</strong> 40°</label><label class="opt-label" id="lbl-11-1"><input type="radio" name="tq_11" value="1"> <strong>B.</strong> 50°</label><label class="opt-label" id="lbl-11-2"><input type="radio" name="tq_11" value="2"> <strong>C.</strong> 60°</label><label class="opt-label" id="lbl-11-3"><input type="radio" name="tq_11" value="3"> <strong>D.</strong> 100°</label></div>
+      <div class="mcq-fb" id="fb-11"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T13</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">An angle greater than 90° and less than 180° is:</div>
+      <div class="options"><label class="opt-label" id="lbl-12-0"><input type="radio" name="tq_12" value="0"> <strong>A.</strong> Acute</label><label class="opt-label" id="lbl-12-1"><input type="radio" name="tq_12" value="1"> <strong>B.</strong> Right</label><label class="opt-label" id="lbl-12-2"><input type="radio" name="tq_12" value="2"> <strong>C.</strong> Obtuse</label><label class="opt-label" id="lbl-12-3"><input type="radio" name="tq_12" value="3"> <strong>D.</strong> Reflex</label></div>
+      <div class="mcq-fb" id="fb-12"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T14</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">If two angles of a triangle are 45° and 45°, it is a:</div>
+      <div class="options"><label class="opt-label" id="lbl-13-0"><input type="radio" name="tq_13" value="0"> <strong>A.</strong> Right isosceles triangle</label><label class="opt-label" id="lbl-13-1"><input type="radio" name="tq_13" value="1"> <strong>B.</strong> Equilateral triangle</label><label class="opt-label" id="lbl-13-2"><input type="radio" name="tq_13" value="2"> <strong>C.</strong> Obtuse triangle</label><label class="opt-label" id="lbl-13-3"><input type="radio" name="tq_13" value="3"> <strong>D.</strong> Scalene triangle</label></div>
+      <div class="mcq-fb" id="fb-13"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T15</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">If an exterior angle is 130° and one interior opposite angle is 50°, the other is:</div>
+      <div class="options"><label class="opt-label" id="lbl-14-0"><input type="radio" name="tq_14" value="0"> <strong>A.</strong> 60°</label><label class="opt-label" id="lbl-14-1"><input type="radio" name="tq_14" value="1"> <strong>B.</strong> 70°</label><label class="opt-label" id="lbl-14-2"><input type="radio" name="tq_14" value="2"> <strong>C.</strong> 80°</label><label class="opt-label" id="lbl-14-3"><input type="radio" name="tq_14" value="3"> <strong>D.</strong> 90°</label></div>
+      <div class="mcq-fb" id="fb-14"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T16</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">What is the measure of each angle in an equilateral triangle?</div>
+      <div class="options"><label class="opt-label" id="lbl-15-0"><input type="radio" name="tq_15" value="0"> <strong>A.</strong> 45°</label><label class="opt-label" id="lbl-15-1"><input type="radio" name="tq_15" value="1"> <strong>B.</strong> 60°</label><label class="opt-label" id="lbl-15-2"><input type="radio" name="tq_15" value="2"> <strong>C.</strong> 90°</label><label class="opt-label" id="lbl-15-3"><input type="radio" name="tq_15" value="3"> <strong>D.</strong> 120°</label></div>
+      <div class="mcq-fb" id="fb-15"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T17</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">Can a triangle have angles 50°, 60°, and 80°?</div>
+      <div class="options"><label class="opt-label" id="lbl-16-0"><input type="radio" name="tq_16" value="0"> <strong>A.</strong> Yes</label><label class="opt-label" id="lbl-16-1"><input type="radio" name="tq_16" value="1"> <strong>B.</strong> No</label><label class="opt-label" id="lbl-16-2"><input type="radio" name="tq_16" value="2"> <strong>C.</strong> Only if right-angled</label><label class="opt-label" id="lbl-16-3"><input type="radio" name="tq_16" value="3"> <strong>D.</strong> Cannot say</label></div>
+      <div class="mcq-fb" id="fb-16"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T18</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">The complement of 0° is:</div>
+      <div class="options"><label class="opt-label" id="lbl-17-0"><input type="radio" name="tq_17" value="0"> <strong>A.</strong> 0°</label><label class="opt-label" id="lbl-17-1"><input type="radio" name="tq_17" value="1"> <strong>B.</strong> 45°</label><label class="opt-label" id="lbl-17-2"><input type="radio" name="tq_17" value="2"> <strong>C.</strong> 90°</label><label class="opt-label" id="lbl-17-3"><input type="radio" name="tq_17" value="3"> <strong>D.</strong> 180°</label></div>
+      <div class="mcq-fb" id="fb-17"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T19</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">The supplement of 90° is:</div>
+      <div class="options"><label class="opt-label" id="lbl-18-0"><input type="radio" name="tq_18" value="0"> <strong>A.</strong> 0°</label><label class="opt-label" id="lbl-18-1"><input type="radio" name="tq_18" value="1"> <strong>B.</strong> 45°</label><label class="opt-label" id="lbl-18-2"><input type="radio" name="tq_18" value="2"> <strong>C.</strong> 90°</label><label class="opt-label" id="lbl-18-3"><input type="radio" name="tq_18" value="3"> <strong>D.</strong> 180°</label></div>
+      <div class="mcq-fb" id="fb-18"></div>
+    </div>
+
+    <div class="q-card test-card">
+      <div class="q-num">T20</div>
+      <div class="q-text" style="margin-top:8px;font-weight:600;">In a right-angled triangle, if one acute angle is 35°, the other acute angle is:</div>
+      <div class="options"><label class="opt-label" id="lbl-19-0"><input type="radio" name="tq_19" value="0"> <strong>A.</strong> 45°</label><label class="opt-label" id="lbl-19-1"><input type="radio" name="tq_19" value="1"> <strong>B.</strong> 55°</label><label class="opt-label" id="lbl-19-2"><input type="radio" name="tq_19" value="2"> <strong>C.</strong> 65°</label><label class="opt-label" id="lbl-19-3"><input type="radio" name="tq_19" value="3"> <strong>D.</strong> 145°</label></div>
+      <div class="mcq-fb" id="fb-19"></div>
+    </div></form>
+      <div class="test-actions">
+        <button type="button" class="btn btn-primary" onclick="submitTest()">Submit Test</button>
+        <button type="button" class="btn btn-secondary" onclick="resetTest()">Retake Test</button>
+      </div>
+      <div id="result-panel">
+        <h2 id="score-out"></h2>
+        <p id="pct-out"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const correctAns = [0, 1, 1, 2, 1, 3, 1, 1, 1, 1, 1, 1, 2, 0, 2, 1, 1, 2, 2, 1];
+    const optLetters = ["A", "B", "C", "D"];
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleAns(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function submitTest() {
+      let score = 0;
+      for (let i = 0; i < correctAns.length; i++) {
+        const sel = document.querySelector(`input[name="tq_${i}"]:checked`);
+        const fb = document.getElementById(`fb-${i}`);
+        for (let j = 0; j < 4; j++) {
+          document.getElementById(`lbl-${i}-${j}`).classList.remove('correct', 'wrong');
+        }
+        const ci = correctAns[i];
+        document.getElementById(`lbl-${i}-${ci}`).classList.add('correct');
+        if (sel) {
+          const val = parseInt(sel.value, 10);
+          if (val === ci) {
+            score++;
+            fb.textContent = "✓ Correct!";
+            fb.style.color = "#16a34a";
+          } else {
+            document.getElementById(`lbl-${i}-${val}`).classList.add('wrong');
+            fb.textContent = `✗ Wrong. Correct answer: Option ${optLetters[ci]}.`;
+            fb.style.color = "#e11d48";
+          }
+        } else {
+          fb.textContent = `Not answered. Correct answer: Option ${optLetters[ci]}.`;
+          fb.style.color = "#d97706";
+        }
+      }
+      const pct = ((score / correctAns.length) * 100).toFixed(1);
+      document.getElementById('score-out').textContent = `Your Score: ${score} / ${correctAns.length}`;
+      document.getElementById('pct-out').textContent = `Percentage: ${pct}%`;
+      document.getElementById('result-panel').style.display = 'block';
+      document.getElementById('result-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetTest() {
+      document.getElementById('test-form').reset();
+      document.querySelectorAll('.opt-label').forEach(l => l.classList.remove('correct', 'wrong'));
+      document.querySelectorAll('.mcq-fb').forEach(f => f.textContent = '');
+      document.getElementById('result-panel').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
